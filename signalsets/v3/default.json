@@ -3,6 +3,160 @@
     { "hdr": "7E0", "rax": "7E8", "type": "engine" }
   ],
   "commands": [
+{ "hdr": "7E0", "rax": "7E8", "fcm1": true, "dbg": true, "cmd": {"21": "00"}, "freq": 0.25,
+  "signals": [
+    {"id": "VITARA_STFT",         "path": "Engine",     "fmt": {"bix": 136, "len": 8,  "max": 99.21875, "min": -100,   "mul": 25,  "div": 32,   "add": -100,                                   "unit": "percent"           }, "name": "Short term fuel trim",                  "suggestedMetric": "shortTermFuelTrim"},
+    {"id": "VITARA_LTFT",         "path": "Engine",     "fmt": {"bix": 144, "len": 8,  "max": 99.21875, "min": -100,   "mul": 25,  "div": 32,   "add": -100,                                   "unit": "percent"           }, "name": "Long term fuel trim"},
+    {"id": "VITARA_TOTAL_FT",     "path": "Engine",     "fmt": {"bix": 168, "len": 8,  "max": 99.21875, "min": -100,   "mul": 25,  "div": 32,   "add": -100,                                   "unit": "percent"           }, "name": "Total fuel trim",                       "description": "Combined correction calculated from short-term and long-term fuel trim."},
+    {"id": "VITARA_INJ_PW",       "path": "Engine",     "fmt": {"bix": 184, "len": 16, "max": 65.535,                              "div": 1000,                                                "unit": "milliseconds"      }, "name": "Injector pulse width"},
+    {"id": "VITARA_IGN_ADV_TGT",  "path": "Engine",     "fmt": {"bix": 216, "len": 8,  "max": 63.5,     "min": -64,                "div": 2,    "add": -64,                                    "unit": "degrees"           }, "name": "Desired ignition timing advance",       "description": "Desired ignition timing advance in degrees before top dead center."},
+    {"id": "VITARA_ELOAD_CALC",   "path": "Engine",     "fmt": {"bix": 272, "len": 8,  "max": 100,                     "mul": 20,  "div": 51,                                                  "unit": "percent"           }, "name": "Calculated engine load",                "suggestedMetric": "engineLoad"},
+    {"id": "VITARA_RPM",          "path": "Movement",   "fmt": {"bix": 280, "len": 16, "max": 16383.75,                            "div": 4,                                                   "unit": "rpm"               }, "name": "Engine speed",                          "suggestedMetric": "engineSpeed"},
+    {"id": "VITARA_IDLE_RPM_TGT", "path": "Engine",     "fmt": {"bix": 296, "len": 8,  "max": 2000,                    "mul": 400, "div": 51,                                                  "unit": "rpm"               }, "name": "Target idle speed"},
+    {"id": "VITARA_VSS",          "path": "Movement",   "fmt": {"bix": 320, "len": 8,  "max": 255,                                                                                             "unit": "kilometersPerHour" }, "name": "Vehicle speed",                         "suggestedMetric": "speed"},
+    {"id": "VITARA_IMAP",         "path": "Engine",     "fmt": {"bix": 328, "len": 8,  "max": 255,                                                                                             "unit": "kilopascal"        }, "name": "Manifold absolute pressure",            "suggestedMetric": "absoluteBoostPressure"},
+    {"id": "VITARA_ECT",          "path": "Engine",     "fmt": {"bix": 336, "len": 8,  "max": 215,      "min": -40,                             "add": -40,                                    "unit": "celsius"           }, "name": "Engine coolant temperature",            "suggestedMetric": "engineCoolantTemperature"},
+    {"id": "VITARA_IAT",          "path": "Engine",     "fmt": {"bix": 344, "len": 8,  "max": 215,      "min": -40,                             "add": -40,                                    "unit": "celsius"           }, "name": "Intake air temperature",                "suggestedMetric": "intakeAirTemperature"},
+    {"id": "VITARA_BARO",         "path": "Engine",     "fmt": {"bix": 352, "len": 8,  "max": 255,                                                                                             "unit": "kilopascal"        }, "name": "Barometric pressure",                   "suggestedMetric": "barometricPressure"},
+    {"id": "VITARA_EVAP_DUTY",    "path": "Emissions",  "fmt": {"bix": 360, "len": 8,  "max": 100,                     "mul": 20,  "div": 51,                                                  "unit": "percent"           }, "name": "Evaporative purge duty cycle"},
+    {"id": "VITARA_VVT_DEV",      "path": "Engine",     "fmt": {"bix": 392, "len": 8,  "max": 44.82,    "min": -45.18, "mul": 6,   "div": 17,   "add": -45.18,                                 "unit": "degrees"           }, "name": "Variable valve timing angle deviation", "description": "Target valve timing advance minus actual valve timing advance, in crankshaft degrees."},
+    {"id": "VITARA_IAC_THR",      "path": "Engine",     "fmt": {"bix": 464, "len": 8,  "max": 100,                     "mul": 20,  "div": 51,                                                  "unit": "percent"           }, "name": "Idle air control throttle opening",     "description": "Throttle opening used for idle air control; 100% represents maximum idle airflow."},
+    {"id": "VITARA_THR_1_V",      "path": "Engine",     "fmt": {"bix": 472, "len": 8,  "max": 5,                                   "div": 51,                                                  "unit": "volts"             }, "name": "Throttle position sensor 1 voltage"},
+    {"id": "VITARA_THR_2_V",      "path": "Engine",     "fmt": {"bix": 480, "len": 8,  "max": 5,                                   "div": 51,                                                  "unit": "volts"             }, "name": "Throttle position sensor 2 voltage"},
+    {"id": "VITARA_ACCEL_1_V",    "path": "Engine",     "fmt": {"bix": 488, "len": 8,  "max": 5,                                   "div": 51,                                                  "unit": "volts"             }, "name": "Accelerator pedal sensor 1 voltage"},
+    {"id": "VITARA_ACCEL_2_V",    "path": "Engine",     "fmt": {"bix": 496, "len": 8,  "max": 5,                                   "div": 51,                                                  "unit": "volts"             }, "name": "Accelerator pedal sensor 2 voltage"},
+    {"id": "VITARA_ACCEL_POS",    "path": "Engine",     "fmt": {"bix": 504, "len": 8,  "max": 100,                     "mul": 20,  "div": 51,                                                  "unit": "percent"           }, "name": "Accelerator pedal position"},
+    {"id": "VITARA_THR_POS",      "path": "Engine",     "fmt": {"bix": 512, "len": 8,  "max": 100,                     "mul": 20,  "div": 51,                                                  "unit": "percent"           }, "name": "Throttle position",                     "suggestedMetric": "throttlePosition"},
+    {"id": "VITARA_THR_TGT",      "path": "Engine",     "fmt": {"bix": 520, "len": 8,  "max": 100,                     "mul": 20,  "div": 51,                                                  "unit": "percent"           }, "name": "Target throttle position"},
+    {"id": "VITARA_O2S11_V",      "path": "Emissions",  "fmt": {"bix": 592, "len": 8,  "max": 1.275,                               "div": 200,                                                 "unit": "volts"             }, "name": "Oxygen sensor bank 1 sensor 1 voltage"},
+    {"id": "VITARA_O2S12_V",      "path": "Emissions",  "fmt": {"bix": 600, "len": 8,  "max": 1.275,                               "div": 200,                                                 "unit": "volts"             }, "name": "Oxygen sensor bank 1 sensor 2 voltage"},
+    {"id": "VITARA_BATT_V",       "path": "Battery",    "fmt": {"bix": 776, "len": 16, "max": 65.535,                              "div": 1000,                                                "unit": "volts"             }, "name": "Battery voltage",                       "suggestedMetric": "starterBatteryVoltage"},
+    {"id": "VITARA_FLI",          "path": "Fuel",       "fmt": {"bix": 792, "len": 8,  "max": 100,                     "mul": 20,  "div": 51,                                  "nullmax": 100, "unit": "percent"           }, "name": "Fuel tank level",                       "suggestedMetric": "fuelTankLevel",                                                                                               "description": "Approximate fuel level relative to the sensor range; a physically full tank need not correspond to 100%. The ECM also uses raw 255 as a fallback code."},
+    {"id": "VITARA_AC_P",         "path": "Climate",    "fmt": {"bix": 800, "len": 8,  "max": 8200,     "min": -40,    "mul": 40,               "add": -2000,  "nullmin": -40,                 "unit": "kilopascal"        }, "name": "A/C refrigerant absolute pressure",     "description": "Absolute refrigerant pressure calculated by the ECM. Raw codes below 50 are outside the pressure signal domain."},
+    {"id": "VITARA_GEN_V_TGT",    "path": "Electrical", "fmt": {"bix": 960, "len": 8,  "max": 25.5,                                "div": 10,                                                  "unit": "volts"             }, "name": "Commanded generator regulated voltage", "description": "ECM-commanded generator regulated voltage."},
+    {"id": "VITARA_FUEL_SYS_STS", "path": "Fuel", "name": "Fuel system status", "description": "Air-fuel ratio feedback control status. Closed loop uses oxygen sensor feedback; open loop may result from warm-up, operating conditions or a fault. Not reported when the engine is stopped.", "fmt": {"bix": 120, "len": 8, "map": {
+          "0":  { "description": "NOT_REPORTED",                 "value": "NOT_REPORTED" },
+          "1":  { "description": "OPEN_LOOP",                    "value": "OPEN_LOOP" },
+          "2":  { "description": "CLOSED_LOOP",                  "value": "CLOSED_LOOP" },
+          "4":  { "description": "OPEN_LOOP_DRIVING_CONDITIONS", "value": "OPEN_LOOP_DRIVING_CONDITIONS" },
+          "8":  { "description": "OPEN_LOOP_FAULT",              "value": "OPEN_LOOP_FAULT" },
+          "16": { "description": "CLOSED_LOOP_FAULT",            "value": "CLOSED_LOOP_FAULT" }
+        }}
+    },
+    {"id": "VITARA_AC_RELAY", "path": "Climate", "name": "A/C compressor relay state", "description": "A/C compressor relay output state.", "fmt": {"bix": 995, "len": 1, "map": {
+          "0": { "description": "OFF", "value": "OFF" },
+          "1": { "description": "ON",  "value": "ON" }
+        }}
+    },
+    {"id": "VITARA_RAD_FAN", "path": "Engine", "name": "Radiator fan state", "description": "Commanded cooling fan relay stage: low uses relay 1, high uses relays 2 and 3. Code 2 is unassigned.", "fmt": {"bix": 998, "len": 2, "map": {
+          "0": { "description": "OFF",  "value": "OFF" },
+          "1": { "description": "LOW",  "value": "LOW" },
+          "3": { "description": "HIGH", "value": "HIGH" }
+        }}
+    },
+    {"id": "VITARA_IMT_SOL", "path": "Engine", "name": "Intake tuning solenoid command", "description": "Commanded intake manifold tuning valve position.", "fmt": {"bix": 1014, "len": 1, "map": {
+          "0": { "description": "OPEN",   "value": "OPEN" },
+          "1": { "description": "CLOSED", "value": "CLOSED" }
+        }}
+    },
+    {"id": "VITARA_FUEL_PUMP", "path": "Fuel", "name": "Fuel pump command", "description": "ECM fuel pump relay command.", "fmt": {"bix": 1015, "len": 1, "map": {
+          "0": { "description": "OFF", "value": "OFF" },
+          "1": { "description": "ON",  "value": "ON" }
+        }}
+    },
+    {"id": "VITARA_BLOWER", "path": "Climate", "name": "Cabin blower switch state", "description": "Cabin blower motor switch state, independent of fan speed.", "fmt": {"bix": 1057, "len": 1, "map": {
+          "0": { "description": "OFF", "value": "OFF" },
+          "1": { "description": "ON",  "value": "ON" }
+        }}
+    },
+    {"id": "VITARA_AC_SWITCH", "path": "Climate", "name": "A/C operation command", "description": "A/C operation request sent by the ECM to the climate control module.", "fmt": {"bix": 1060, "len": 1, "map": {
+          "0": { "description": "OFF", "value": "OFF" },
+          "1": { "description": "ON",  "value": "ON" }
+        }}
+    },
+    {"id": "VITARA_STARTER_RELAY", "path": "Engine", "name": "Starter relay output", "description": "Starter motor relay output state.", "fmt": {"bix": 1062, "len": 1, "map": {
+          "0": { "description": "OFF", "value": "OFF" },
+          "1": { "description": "ON",  "value": "ON" }
+        }}
+    },
+    {"id": "VITARA_CLUTCH_SW", "path": "Transmission", "name": "Clutch pedal switch", "description": "Engaged with the clutch pedal released; disengaged with the pedal fully depressed.", "fmt": {"bix": 1066, "len": 1, "map": {
+          "0": { "description": "ENGAGED",    "value": "ENGAGED" },
+          "1": { "description": "DISENGAGED", "value": "DISENGAGED" }
+        }}
+    },
+    {"id": "VITARA_ELEC_LOAD", "path": "Electrical", "name": "Electrical load state", "description": "Indicates whether the ECM receives an active headlamp, position lamp or rear window defogger load signal.", "fmt": {"bix": 1069, "len": 1, "map": {
+          "0": { "description": "OFF", "value": "OFF" },
+          "1": { "description": "ON",  "value": "ON" }
+        }}
+    },
+    {"id": "VITARA_BRAKE_SW", "path": "Control", "name": "Brake pedal switch", "description": "Brake pedal switch input state.", "fmt": {"bix": 1070, "len": 1, "map": {
+          "0": { "description": "OFF", "value": "OFF" },
+          "1": { "description": "ON",  "value": "ON" }
+        }}
+    },
+    {"id": "VITARA_SPD_LIM_SW", "path": "Cruise control", "name": "Speed limiter switch", "description": "Speed limiter switch input state.", "fmt": {"bix": 1072, "len": 1, "map": {
+          "0": { "description": "OFF", "value": "OFF" },
+          "1": { "description": "ON",  "value": "ON" }
+        }}
+    },
+    {"id": "VITARA_CRUISE_ONOFF_SW", "path": "Cruise control", "name": "Cruise control on/off switch", "description": "Indicates whether the cruise control on/off button is pressed.", "fmt": {"bix": 1074, "len": 1, "map": {
+          "0": { "description": "RELEASED", "value": "RELEASED" },
+          "1": { "description": "PRESSED",  "value": "PRESSED" }
+        }}
+    },
+    {"id": "VITARA_CRUISE_CANCEL_SW", "path": "Cruise control", "name": "Cruise control cancel switch", "description": "Indicates whether the cruise control cancel button is pressed.", "fmt": {"bix": 1075, "len": 1, "map": {
+          "0": { "description": "RELEASED", "value": "RELEASED" },
+          "1": { "description": "PRESSED",  "value": "PRESSED" }
+        }}
+    },
+    {"id": "VITARA_CRUISE_SET_SW", "path": "Cruise control", "name": "Cruise control set/coast switch", "description": "Indicates whether the cruise control set/coast button is pressed.", "fmt": {"bix": 1076, "len": 1, "map": {
+          "0": { "description": "RELEASED", "value": "RELEASED" },
+          "1": { "description": "PRESSED",  "value": "PRESSED" }
+        }}
+    },
+    {"id": "VITARA_CRUISE_RES_SW", "path": "Cruise control", "name": "Cruise control resume/accelerate switch", "description": "Indicates whether the cruise control resume/accelerate button is pressed.", "fmt": {"bix": 1077, "len": 1, "map": {
+          "0": { "description": "RELEASED", "value": "RELEASED" },
+          "1": { "description": "PRESSED",  "value": "PRESSED" }
+        }}
+    },
+    {"id": "VITARA_SPD_LIM_MAIN", "path": "Cruise control", "name": "Speed limiter main switch", "description": "Main enable state of the speed limiter system.", "fmt": {"bix": 1083, "len": 1, "map": {
+          "0": { "description": "OFF", "value": "OFF" },
+          "1": { "description": "ON",  "value": "ON" }
+        }}
+    },
+    {"id": "VITARA_SPD_LIM_ON", "path": "Cruise control", "name": "Speed limiter state", "description": "Indicates whether speed limiting is currently active.", "fmt": {"bix": 1084, "len": 1, "map": {
+          "0": { "description": "INACTIVE", "value": "INACTIVE" },
+          "1": { "description": "ACTIVE",   "value": "ACTIVE" }
+        }}
+    },
+    {"id": "VITARA_THR_CLOSED", "path": "Engine", "name": "Closed throttle state", "description": "Indicates whether the throttle valve is fully closed.", "fmt": {"bix": 1094, "len": 1, "map": {
+          "0": { "description": "NOT_CLOSED", "value": "NOT_CLOSED" },
+          "1": { "description": "CLOSED",     "value": "CLOSED" }
+        }}
+    },
+    {"id": "VITARA_FUEL_CUT", "path": "Engine", "name": "Fuel cut state", "description": "On when injection is suspended by the ECM.", "fmt": {"bix": 1095, "len": 1, "map": {
+          "0": { "description": "OFF", "value": "OFF" },
+          "1": { "description": "ON",  "value": "ON" }
+        }}
+    },
+    {"id": "VITARA_O2S12_ACTIVE", "path": "Emissions", "name": "Oxygen sensor bank 1 sensor 2 active state", "description": "Oxygen sensor readiness. Inactive while warming up or otherwise not activated.", "fmt": {"bix": 1102, "len": 1, "map": {
+          "0": { "description": "INACTIVE", "value": "INACTIVE" },
+          "1": { "description": "ACTIVE",   "value": "ACTIVE" }
+        }}
+    },
+    {"id": "VITARA_O2S11_ACTIVE", "path": "Emissions", "name": "Oxygen sensor bank 1 sensor 1 active state", "description": "Oxygen sensor readiness. Inactive while warming up or otherwise not activated.", "fmt": {"bix": 1103, "len": 1, "map": {
+          "0": { "description": "INACTIVE", "value": "INACTIVE" },
+          "1": { "description": "ACTIVE",   "value": "ACTIVE" }
+        }}
+    },
+    {"id": "VITARA_IMT_POS", "path": "Engine", "name": "Intake tuning valve actuator state", "description": "Reported intake manifold tuning valve actuator position.", "fmt": {"bix": 1118, "len": 2, "map": {
+          "0": { "description": "NOT_REPORTED", "value": "NOT_REPORTED" },
+          "1": { "description": "CLOSED",       "value": "CLOSED" },
+          "2": { "description": "OPEN",         "value": "OPEN" },
+          "3": { "description": "NOT_REPORTED", "value": "NOT_REPORTED" }
+        }}
+    }
+  ]},
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"21": "01"}, "freq": 1,
   "signals": [
     {"id": "VITARA_CALCULATED_LOAD_7E0",      "path": "Engine",   "fmt": {            "len": 8,  "max": 100,                "mul": 100, "div": 255,               "unit": "percent"           }, "name": "Calculated load_7e0"},
@@ -172,160 +326,6 @@
 { "hdr": "7E0", "rax": "7E8", "dbg": true, "cmd": {"21": "DA"}, "freq": 1,
   "signals": [
     {"id": "VITARA_GEAR_V3", "path": "Transmission", "fmt": { "len": 8, "max": 255, "unit": "scalar" }, "name": "Current gear"}
-  ]},
-{ "hdr": "7E0", "rax": "7E8", "proto": "15765-4-11bit", "fcm1": true, "dbg": true, "cmd": {"21": "00"}, "freq": 0.25,
-  "signals": [
-    {"id": "VITARA_STFT",         "path": "Engine",     "fmt": {"bix": 136, "len": 8,  "max": 99.21875, "min": -100,   "mul": 25,  "div": 32,   "add": -100,                                   "unit": "percent"           }, "name": "Short term fuel trim",                  "suggestedMetric": "shortTermFuelTrim"},
-    {"id": "VITARA_LTFT",         "path": "Engine",     "fmt": {"bix": 144, "len": 8,  "max": 99.21875, "min": -100,   "mul": 25,  "div": 32,   "add": -100,                                   "unit": "percent"           }, "name": "Long term fuel trim"},
-    {"id": "VITARA_TOTAL_FT",     "path": "Engine",     "fmt": {"bix": 168, "len": 8,  "max": 99.21875, "min": -100,   "mul": 25,  "div": 32,   "add": -100,                                   "unit": "percent"           }, "name": "Total fuel trim",                       "description": "Combined correction calculated from short-term and long-term fuel trim."},
-    {"id": "VITARA_INJ_PW",       "path": "Engine",     "fmt": {"bix": 184, "len": 16, "max": 65.535,                              "div": 1000,                                                "unit": "milliseconds"      }, "name": "Injector pulse width"},
-    {"id": "VITARA_IGN_ADV_TGT",  "path": "Engine",     "fmt": {"bix": 216, "len": 8,  "max": 63.5,     "min": -64,                "div": 2,    "add": -64,                                    "unit": "degrees"           }, "name": "Desired ignition timing advance",       "description": "Desired ignition timing advance in degrees before top dead center."},
-    {"id": "VITARA_ELOAD_CALC",   "path": "Engine",     "fmt": {"bix": 272, "len": 8,  "max": 100,                     "mul": 20,  "div": 51,                                                  "unit": "percent"           }, "name": "Calculated engine load",                "suggestedMetric": "engineLoad"},
-    {"id": "VITARA_RPM",          "path": "Movement",   "fmt": {"bix": 280, "len": 16, "max": 16383.75,                            "div": 4,                                                   "unit": "rpm"               }, "name": "Engine speed",                          "suggestedMetric": "engineSpeed"},
-    {"id": "VITARA_IDLE_RPM_TGT", "path": "Engine",     "fmt": {"bix": 296, "len": 8,  "max": 2000,                    "mul": 400, "div": 51,                                                  "unit": "rpm"               }, "name": "Target idle speed"},
-    {"id": "VITARA_VSS",          "path": "Movement",   "fmt": {"bix": 320, "len": 8,  "max": 255,                                                                                             "unit": "kilometersPerHour" }, "name": "Vehicle speed",                         "suggestedMetric": "speed"},
-    {"id": "VITARA_IMAP",         "path": "Engine",     "fmt": {"bix": 328, "len": 8,  "max": 255,                                                                                             "unit": "kilopascal"        }, "name": "Manifold absolute pressure",            "suggestedMetric": "absoluteBoostPressure"},
-    {"id": "VITARA_ECT",          "path": "Engine",     "fmt": {"bix": 336, "len": 8,  "max": 215,      "min": -40,                             "add": -40,                                    "unit": "celsius"           }, "name": "Engine coolant temperature",            "suggestedMetric": "engineCoolantTemperature"},
-    {"id": "VITARA_IAT",          "path": "Engine",     "fmt": {"bix": 344, "len": 8,  "max": 215,      "min": -40,                             "add": -40,                                    "unit": "celsius"           }, "name": "Intake air temperature",                "suggestedMetric": "intakeAirTemperature"},
-    {"id": "VITARA_BARO",         "path": "Engine",     "fmt": {"bix": 352, "len": 8,  "max": 255,                                                                                             "unit": "kilopascal"        }, "name": "Barometric pressure",                   "suggestedMetric": "barometricPressure"},
-    {"id": "VITARA_EVAP_DUTY",    "path": "Emissions",  "fmt": {"bix": 360, "len": 8,  "max": 100,                     "mul": 20,  "div": 51,                                                  "unit": "percent"           }, "name": "Evaporative purge duty cycle"},
-    {"id": "VITARA_VVT_DEV",      "path": "Engine",     "fmt": {"bix": 392, "len": 8,  "max": 44.82,    "min": -45.18, "mul": 6,   "div": 17,   "add": -45.18,                                 "unit": "degrees"           }, "name": "Variable valve timing angle deviation", "description": "Target valve timing advance minus actual valve timing advance, in crankshaft degrees."},
-    {"id": "VITARA_IAC_THR",      "path": "Engine",     "fmt": {"bix": 464, "len": 8,  "max": 100,                     "mul": 20,  "div": 51,                                                  "unit": "percent"           }, "name": "Idle air control throttle opening",     "description": "Throttle opening used for idle air control; 100% represents maximum idle airflow."},
-    {"id": "VITARA_THR_1_V",      "path": "Engine",     "fmt": {"bix": 472, "len": 8,  "max": 5,                                   "div": 51,                                                  "unit": "volts"             }, "name": "Throttle position sensor 1 voltage"},
-    {"id": "VITARA_THR_2_V",      "path": "Engine",     "fmt": {"bix": 480, "len": 8,  "max": 5,                                   "div": 51,                                                  "unit": "volts"             }, "name": "Throttle position sensor 2 voltage"},
-    {"id": "VITARA_ACCEL_1_V",    "path": "Engine",     "fmt": {"bix": 488, "len": 8,  "max": 5,                                   "div": 51,                                                  "unit": "volts"             }, "name": "Accelerator pedal sensor 1 voltage"},
-    {"id": "VITARA_ACCEL_2_V",    "path": "Engine",     "fmt": {"bix": 496, "len": 8,  "max": 5,                                   "div": 51,                                                  "unit": "volts"             }, "name": "Accelerator pedal sensor 2 voltage"},
-    {"id": "VITARA_ACCEL_POS",    "path": "Engine",     "fmt": {"bix": 504, "len": 8,  "max": 100,                     "mul": 20,  "div": 51,                                                  "unit": "percent"           }, "name": "Accelerator pedal position"},
-    {"id": "VITARA_THR_POS",      "path": "Engine",     "fmt": {"bix": 512, "len": 8,  "max": 100,                     "mul": 20,  "div": 51,                                                  "unit": "percent"           }, "name": "Throttle position",                     "suggestedMetric": "throttlePosition"},
-    {"id": "VITARA_THR_TGT",      "path": "Engine",     "fmt": {"bix": 520, "len": 8,  "max": 100,                     "mul": 20,  "div": 51,                                                  "unit": "percent"           }, "name": "Target throttle position"},
-    {"id": "VITARA_O2S11_V",      "path": "Emissions",  "fmt": {"bix": 592, "len": 8,  "max": 1.275,                               "div": 200,                                                 "unit": "volts"             }, "name": "Oxygen sensor bank 1 sensor 1 voltage"},
-    {"id": "VITARA_O2S12_V",      "path": "Emissions",  "fmt": {"bix": 600, "len": 8,  "max": 1.275,                               "div": 200,                                                 "unit": "volts"             }, "name": "Oxygen sensor bank 1 sensor 2 voltage"},
-    {"id": "VITARA_BATT_V",       "path": "Battery",    "fmt": {"bix": 776, "len": 16, "max": 65.535,                              "div": 1000,                                                "unit": "volts"             }, "name": "Battery voltage",                       "suggestedMetric": "starterBatteryVoltage"},
-    {"id": "VITARA_FLI",          "path": "Fuel",       "fmt": {"bix": 792, "len": 8,  "max": 100,                     "mul": 20,  "div": 51,                                  "nullmax": 100, "unit": "percent"           }, "name": "Fuel tank level",                       "suggestedMetric": "fuelTankLevel",                                                                                               "description": "Approximate fuel level relative to the sensor range; a physically full tank need not correspond to 100%. The ECM also uses raw 255 as a fallback code."},
-    {"id": "VITARA_AC_P",         "path": "Climate",    "fmt": {"bix": 800, "len": 8,  "max": 8200,     "min": -40,    "mul": 40,               "add": -2000,  "nullmin": -40,                 "unit": "kilopascal"        }, "name": "A/C refrigerant absolute pressure",     "description": "Absolute refrigerant pressure calculated by the ECM. Raw codes below 50 are outside the pressure signal domain."},
-    {"id": "VITARA_GEN_V_TGT",    "path": "Electrical", "fmt": {"bix": 960, "len": 8,  "max": 25.5,                                "div": 10,                                                  "unit": "volts"             }, "name": "Commanded generator regulated voltage", "description": "ECM-commanded generator regulated voltage."},
-    {"id": "VITARA_FUEL_SYS_STS", "path": "Fuel", "name": "Fuel system status", "description": "Air-fuel ratio feedback control status. Closed loop uses oxygen sensor feedback; open loop may result from warm-up, operating conditions or a fault. Not reported when the engine is stopped.", "fmt": {"bix": 120, "len": 8, "map": {
-          "0":  { "description": "NOT_REPORTED",                 "value": "NOT_REPORTED" },
-          "1":  { "description": "OPEN_LOOP",                    "value": "OPEN_LOOP" },
-          "2":  { "description": "CLOSED_LOOP",                  "value": "CLOSED_LOOP" },
-          "4":  { "description": "OPEN_LOOP_DRIVING_CONDITIONS", "value": "OPEN_LOOP_DRIVING_CONDITIONS" },
-          "8":  { "description": "OPEN_LOOP_FAULT",              "value": "OPEN_LOOP_FAULT" },
-          "16": { "description": "CLOSED_LOOP_FAULT",            "value": "CLOSED_LOOP_FAULT" }
-        }}
-    },
-    {"id": "VITARA_AC_RELAY", "path": "Climate", "name": "A/C compressor relay state", "description": "A/C compressor relay output state.", "fmt": {"bix": 995, "len": 1, "map": {
-          "0": { "description": "OFF", "value": "OFF" },
-          "1": { "description": "ON",  "value": "ON" }
-        }}
-    },
-    {"id": "VITARA_RAD_FAN", "path": "Engine", "name": "Radiator fan state", "description": "Commanded cooling fan relay stage: low uses relay 1, high uses relays 2 and 3. Code 2 is unassigned.", "fmt": {"bix": 998, "len": 2, "map": {
-          "0": { "description": "OFF",  "value": "OFF" },
-          "1": { "description": "LOW",  "value": "LOW" },
-          "3": { "description": "HIGH", "value": "HIGH" }
-        }}
-    },
-    {"id": "VITARA_IMT_SOL", "path": "Engine", "name": "Intake tuning solenoid command", "description": "Commanded intake manifold tuning valve position.", "fmt": {"bix": 1014, "len": 1, "map": {
-          "0": { "description": "OPEN",   "value": "OPEN" },
-          "1": { "description": "CLOSED", "value": "CLOSED" }
-        }}
-    },
-    {"id": "VITARA_FUEL_PUMP", "path": "Fuel", "name": "Fuel pump command", "description": "ECM fuel pump relay command.", "fmt": {"bix": 1015, "len": 1, "map": {
-          "0": { "description": "OFF", "value": "OFF" },
-          "1": { "description": "ON",  "value": "ON" }
-        }}
-    },
-    {"id": "VITARA_BLOWER", "path": "Climate", "name": "Cabin blower switch state", "description": "Cabin blower motor switch state, independent of fan speed.", "fmt": {"bix": 1057, "len": 1, "map": {
-          "0": { "description": "OFF", "value": "OFF" },
-          "1": { "description": "ON",  "value": "ON" }
-        }}
-    },
-    {"id": "VITARA_AC_SWITCH", "path": "Climate", "name": "A/C operation command", "description": "A/C operation request sent by the ECM to the climate control module.", "fmt": {"bix": 1060, "len": 1, "map": {
-          "0": { "description": "OFF", "value": "OFF" },
-          "1": { "description": "ON",  "value": "ON" }
-        }}
-    },
-    {"id": "VITARA_STARTER_RELAY", "path": "Engine", "name": "Starter relay output", "description": "Starter motor relay output state.", "fmt": {"bix": 1062, "len": 1, "map": {
-          "0": { "description": "OFF", "value": "OFF" },
-          "1": { "description": "ON",  "value": "ON" }
-        }}
-    },
-    {"id": "VITARA_CLUTCH_SW", "path": "Transmission", "name": "Clutch pedal switch", "description": "Engaged with the clutch pedal released; disengaged with the pedal fully depressed.", "fmt": {"bix": 1066, "len": 1, "map": {
-          "0": { "description": "ENGAGED",    "value": "ENGAGED" },
-          "1": { "description": "DISENGAGED", "value": "DISENGAGED" }
-        }}
-    },
-    {"id": "VITARA_ELEC_LOAD", "path": "Electrical", "name": "Electrical load state", "description": "Indicates whether the ECM receives an active headlamp, position lamp or rear window defogger load signal.", "fmt": {"bix": 1069, "len": 1, "map": {
-          "0": { "description": "OFF", "value": "OFF" },
-          "1": { "description": "ON",  "value": "ON" }
-        }}
-    },
-    {"id": "VITARA_BRAKE_SW", "path": "Control", "name": "Brake pedal switch", "description": "Brake pedal switch input state.", "fmt": {"bix": 1070, "len": 1, "map": {
-          "0": { "description": "OFF", "value": "OFF" },
-          "1": { "description": "ON",  "value": "ON" }
-        }}
-    },
-    {"id": "VITARA_SPD_LIM_SW", "path": "Cruise control", "name": "Speed limiter switch", "description": "Speed limiter switch input state.", "fmt": {"bix": 1072, "len": 1, "map": {
-          "0": { "description": "OFF", "value": "OFF" },
-          "1": { "description": "ON",  "value": "ON" }
-        }}
-    },
-    {"id": "VITARA_CRUISE_ONOFF_SW", "path": "Cruise control", "name": "Cruise control on/off switch", "description": "Indicates whether the cruise control on/off button is pressed.", "fmt": {"bix": 1074, "len": 1, "map": {
-          "0": { "description": "RELEASED", "value": "RELEASED" },
-          "1": { "description": "PRESSED",  "value": "PRESSED" }
-        }}
-    },
-    {"id": "VITARA_CRUISE_CANCEL_SW", "path": "Cruise control", "name": "Cruise control cancel switch", "description": "Indicates whether the cruise control cancel button is pressed.", "fmt": {"bix": 1075, "len": 1, "map": {
-          "0": { "description": "RELEASED", "value": "RELEASED" },
-          "1": { "description": "PRESSED",  "value": "PRESSED" }
-        }}
-    },
-    {"id": "VITARA_CRUISE_SET_SW", "path": "Cruise control", "name": "Cruise control set/coast switch", "description": "Indicates whether the cruise control set/coast button is pressed.", "fmt": {"bix": 1076, "len": 1, "map": {
-          "0": { "description": "RELEASED", "value": "RELEASED" },
-          "1": { "description": "PRESSED",  "value": "PRESSED" }
-        }}
-    },
-    {"id": "VITARA_CRUISE_RES_SW", "path": "Cruise control", "name": "Cruise control resume/accelerate switch", "description": "Indicates whether the cruise control resume/accelerate button is pressed.", "fmt": {"bix": 1077, "len": 1, "map": {
-          "0": { "description": "RELEASED", "value": "RELEASED" },
-          "1": { "description": "PRESSED",  "value": "PRESSED" }
-        }}
-    },
-    {"id": "VITARA_SPD_LIM_MAIN", "path": "Cruise control", "name": "Speed limiter main switch", "description": "Main enable state of the speed limiter system.", "fmt": {"bix": 1083, "len": 1, "map": {
-          "0": { "description": "OFF", "value": "OFF" },
-          "1": { "description": "ON",  "value": "ON" }
-        }}
-    },
-    {"id": "VITARA_SPD_LIM_ON", "path": "Cruise control", "name": "Speed limiter state", "description": "Indicates whether speed limiting is currently active.", "fmt": {"bix": 1084, "len": 1, "map": {
-          "0": { "description": "INACTIVE", "value": "INACTIVE" },
-          "1": { "description": "ACTIVE",   "value": "ACTIVE" }
-        }}
-    },
-    {"id": "VITARA_THR_CLOSED", "path": "Engine", "name": "Closed throttle state", "description": "Indicates whether the throttle valve is fully closed.", "fmt": {"bix": 1094, "len": 1, "map": {
-          "0": { "description": "NOT_CLOSED", "value": "NOT_CLOSED" },
-          "1": { "description": "CLOSED",     "value": "CLOSED" }
-        }}
-    },
-    {"id": "VITARA_FUEL_CUT", "path": "Engine", "name": "Fuel cut state", "description": "On when injection is suspended by the ECM.", "fmt": {"bix": 1095, "len": 1, "map": {
-          "0": { "description": "OFF", "value": "OFF" },
-          "1": { "description": "ON",  "value": "ON" }
-        }}
-    },
-    {"id": "VITARA_O2S12_ACTIVE", "path": "Emissions", "name": "Oxygen sensor bank 1 sensor 2 active state", "description": "Oxygen sensor readiness. Inactive while warming up or otherwise not activated.", "fmt": {"bix": 1102, "len": 1, "map": {
-          "0": { "description": "INACTIVE", "value": "INACTIVE" },
-          "1": { "description": "ACTIVE",   "value": "ACTIVE" }
-        }}
-    },
-    {"id": "VITARA_O2S11_ACTIVE", "path": "Emissions", "name": "Oxygen sensor bank 1 sensor 1 active state", "description": "Oxygen sensor readiness. Inactive while warming up or otherwise not activated.", "fmt": {"bix": 1103, "len": 1, "map": {
-          "0": { "description": "INACTIVE", "value": "INACTIVE" },
-          "1": { "description": "ACTIVE",   "value": "ACTIVE" }
-        }}
-    },
-    {"id": "VITARA_IMT_POS", "path": "Engine", "name": "Intake tuning valve actuator state", "description": "Reported intake manifold tuning valve actuator position.", "fmt": {"bix": 1118, "len": 2, "map": {
-          "0": { "description": "NOT_REPORTED", "value": "NOT_REPORTED" },
-          "1": { "description": "CLOSED",       "value": "CLOSED" },
-          "2": { "description": "OPEN",         "value": "OPEN" },
-          "3": { "description": "NOT_REPORTED", "value": "NOT_REPORTED" }
-        }}
-    }
   ]}
 ]
 }
